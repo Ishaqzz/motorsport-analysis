@@ -35,11 +35,11 @@ The source files live in the project root. `build_data.py` reads:
 `constructors.csv`, `circuits.csv`, `status.csv`, `qualifying.csv`,
 `driver_standings.csv`, `constructor_standings.csv`.
 
-Requirements: Python 3.11 or newer, pandas, numpy and scipy for `build_data.py`;
+Requirements: Python 3.11 or newer, pandas, numpy, scipy and scikit-learn for `build_data.py`;
 `requests` and Pillow for `fetch_drivers.py`.
 
 ```powershell
-python -m pip install pandas numpy scipy requests pillow
+python -m pip install pandas numpy scipy scikit-learn requests pillow
 python fetch_drivers.py    # optional on later rebuilds; skips existing PNGs
 python build_data.py
 ```
@@ -58,6 +58,7 @@ so no network access is needed. The rebuild takes a few minutes. It rewrites:
 | --- | --- |
 | `data/index.json` | Seasons and race list, circuit pit-loss summaries, all-race fallback wear, model summary, counts, default race, all-time `champions`, `constructorColors` for all 214 refs, `circuitLayouts` keyed by circuitId, `driverImages` count |
 | `data/model.json` | Five model coefficients, training scaler, train/test counts, held-out metrics, ten calibration bins |
+| `data/rf_model.json` | Random-forest held-out metrics, logit comparison, hyperparameters, counts and ten calibration bins |
 | `data/s2011.json` ... `data/s2026.json` | One file per season: drivers, laps, positions, pit stops, neutralised laps, per-race tyre fit and pit loss |
 | `assets/drivers/{driverRef}.png` | 108 local full-colour 160x160 RGBA portraits (created by `fetch_drivers.py`, not by `build_data.py`) |
 
@@ -249,23 +250,40 @@ L2 regularisation with lambda `1e-3` and L-BFGS. Train is 2011-2022; test is
 | Split | Races | Race-lap groups | Rows |
 | --- | ---: | ---: | ---: |
 | Train 2011-2022 | 239 | 14,358 | 269,294 |
-| Test 2023-2026 | 90 | 5,434 | 101,156 |
+| Test 2023-2026 | 90 | 5,484 | 102,141 |
 
 Held-out metrics:
 
 | Model | Log loss | Brier | Accuracy |
 | --- | ---: | ---: | ---: |
-| Full model | 0.693153 | 0.324303 | 78.5057% |
-| Position only | 0.859645 | 0.393775 | 76.4998% |
-| Leader wins | 3.929637 | 0.470003 | 76.4998% |
-| Uniform | 2.918344 | 0.945573 | 5.4427% |
+| Full model | 0.691857 | 0.323722 | 78.6105% |
+| Position only | 0.855988 | 0.392062 | 76.6229% |
+| Leader wins | 3.909041 | 0.467541 | 76.6229% |
+| Uniform | 2.918901 | 0.945606 | 5.4394% |
 
 Log loss is the mean negative log probability of the actual winner. Brier is
 computed per race-lap, summed over running cars, then averaged over groups.
 Accuracy is the share of race-lap groups where the highest-probability car won.
 The uniform accuracy is expected random-guess accuracy, `mean(1/n)`. The full
-model beats the position-only baseline by 0.166492 log loss. Ten calibration bins
-are fitted on held-out car-laps and plotted on the model card.
+model beats the position-only baseline by 0.164131 log loss. Ten calibration
+bins are fitted on held-out car-laps and plotted on the model card.
+
+**Random forest (secondary).** A scikit-learn `RandomForestClassifier` is fit
+on the same five standardized features and 2011-2022 training split, then
+evaluated on 2023-2026. Its starting hyperparameters are 300 trees, max depth
+10, minimum leaf size 3, and the shared build seed. The grouped probabilities
+are normalized per race-lap to represent the winner-choice distribution.
+
+| Model | Log loss | Brier | Accuracy |
+| --- | ---: | ---: | ---: |
+| Conditional logit | 0.691857 | 0.323722 | 78.6105% |
+| Random forest | 0.733089 | 0.346896 | 76.6958% |
+| RF minus conditional logit | +0.041232 | +0.023173 | -1.9147 pp |
+
+Probabilities are normalized across the cars in each race-lap group before
+scoring. The random forest trails the conditional logit, but its log loss is
+0.122899 lower than the position-only baseline. Its calibration is stored in
+`data/rf_model.json`; the page continues to use the conditional logit.
 
 The model deliberately ignores future pit stops, so probabilities wobble during
 pit cycles. It does not model retirements, weather, tyre compounds, penalties or
@@ -339,7 +357,7 @@ The screenshots in the repository are from the passing browser run, not mockups.
 build_data.py        data pipeline, champions, circuit layouts and model fit
 fetch_drivers.py     one-time/offline portrait fetcher and PNG normaliser
 index.html           the complete replay console and champions view
-data/                index.json, model.json, s2011.json ... s2026.json
+data/                index.json, model.json, rf_model.json, s2011.json ... s2026.json
 assets/drivers/      108 local 160x160 RGBA portraits keyed by driverRef
 raw_circuits/        build-time cache: GeoJSON, SVG index and layout SVGs
 verify.py            independent pandas/csv recomputation and asset validation
@@ -373,3 +391,6 @@ inputs/context or verification-only; none are required at runtime.
   season. Pre-1958 rows have no constructor champion by definition.
 - The archive is historical and ends with the races present in the CSV files.
   Rebuild after adding data to include new races.
+- The random forest is a build-time summary model; it does not produce the
+  page's per-lap probability trace. Its five-feature accuracy is the headline
+  comparison with the conditional logit.
