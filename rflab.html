@@ -227,12 +227,12 @@
     text-align:left;padding:12px 14px;border-radius:8px;
     background:var(--surface);border:1px solid var(--hair);
     display:flex;align-items:center;gap:11px;flex:1;
-    transition:border-color .2s ease,box-shadow .2s ease,transform .12s ease;
+    transition:border-color .2s ease,background-color .2s ease,box-shadow .2s ease,transform .12s ease;
   }
   .step-btn:hover{border-color:var(--hair-strong);box-shadow:0 2px 8px rgba(0,0,0,0.04)}
   .step-btn:active{transform:scale(0.98)}
   .step-btn.active{
-    border-color:var(--fg);background:var(--surface);
+    border-color:var(--hair-strong);background:var(--surface-sub);box-shadow:0 2px 8px rgba(0,0,0,0.04);
   }
   .step-num{
     width:24px;height:24px;border-radius:4px;flex:none;
@@ -260,8 +260,8 @@
   }
 
   .tree-body{
-    display:grid;grid-template-columns:minmax(0,1.34fr) minmax(228px,0.86fr);
-    gap:16px;padding:20px 24px 24px;align-items:stretch;
+    display:grid;grid-template-columns:minmax(0,1.34fr) minmax(236px,0.86fr);
+    gap:18px;padding:24px;align-items:stretch;
   }
   .tree-viz-box{
     background:var(--bay);border:1px solid var(--hair);border-radius:8px;
@@ -269,20 +269,25 @@
   }
   .window-bar{
     display:flex;align-items:center;justify-content:space-between;
-    padding:8px 12px;background:var(--surface);border-bottom:1px solid var(--hair);
+    padding:9px 14px;background:var(--surface);border-bottom:1px solid var(--hair);
   }
   .window-dots{display:inline-flex;align-items:center;gap:5px}
   .window-dots span{width:7px;height:7px;border-radius:50%;background:var(--hair-strong);display:inline-block}
   .window-title{font-family:var(--mono);font-size:10.5px;color:var(--sec)}
-  .tree-viz-inner{padding:12px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;flex:1}
-  .tree-svg{display:block;width:100%;height:224px}
-  .tree-legend{display:flex;flex-wrap:wrap;gap:10px;font-size:10.5px;color:var(--sec);justify-content:center;padding-top:6px;border-top:1px solid var(--hair)}
+  .kbd-chip{
+    display:inline-flex;align-items:center;padding:1px 6px;border-radius:4px;
+    border:1px solid var(--hair);background:var(--bay);
+    font-family:var(--mono);font-size:10px;color:var(--sec);
+  }
+  .tree-viz-inner{padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;flex:1}
+  .tree-svg{display:block;width:100%;height:242px}
+  .tree-legend{display:flex;flex-wrap:wrap;gap:10px;font-size:10.5px;color:var(--sec);justify-content:center;padding-top:8px;border-top:1px solid var(--hair)}
   .tleg{display:inline-flex;align-items:center;gap:5px}
   .tleg i{display:inline-block;width:9px;height:9px;border-radius:3px}
 
   .tree-pred-col{display:flex;flex-direction:column;gap:12px;min-width:0}
   .tree-pred-card{
-    background:var(--bay);border:1px solid var(--hair);border-radius:8px;padding:14px;
+    background:var(--bay);border:1px solid var(--hair);border-radius:8px;padding:16px;
     display:flex;flex-direction:column;gap:6px;
   }
   .tree-pred-card .lbl{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--sec)}
@@ -291,15 +296,15 @@
   .tree-verdict.win .tree-verdict-cls{color:var(--green)}
   .tree-verdict.notwin .tree-verdict-cls{color:var(--fg)}
   .tree-prob-tag{font-family:var(--mono);font-size:16px;font-weight:700;color:var(--fg)}
-  .tree-explain{font-size:11.5px;color:var(--sec);line-height:1.5}
+  .tree-explain{font-size:11.5px;color:var(--sec);line-height:1.55}
 
   .path-box{
-    background:var(--bay);border:1px solid var(--hair);border-radius:8px;padding:12px;
-    flex:1;display:flex;flex-direction:column;gap:7px;min-height:0;
+    background:var(--bay);border:1px solid var(--hair);border-radius:8px;padding:14px;
+    flex:1;display:flex;flex-direction:column;gap:8px;min-height:0;
   }
   .path-box-hdr{font-size:11px;font-weight:600;color:var(--fg)}
-  .path-list{display:flex;flex-direction:column;gap:6px;max-height:190px;overflow-y:auto;padding-right:3px}
-  .path-item{display:flex;align-items:flex-start;gap:8px;font-size:11px;line-height:1.4}
+  .path-list{display:flex;flex-direction:column;gap:6px;max-height:245px;overflow-y:auto;padding-right:3px}
+  .path-item{display:flex;align-items:flex-start;gap:8px;font-size:11px;line-height:1.45}
   .p-idx{
     min-width:19px;height:19px;padding:0 4px;border-radius:4px;flex:none;margin-top:1px;
     display:inline-flex;align-items:center;justify-content:center;
@@ -312,7 +317,7 @@
   .p-a .no{color:var(--red-bright);font-weight:700;white-space:nowrap}
 
   /* Step 3: All 300 Trees */
-  .forest-body{padding:20px 24px 24px;display:flex;flex-direction:column;gap:14px;flex:1;justify-content:space-between}
+  .forest-body{padding:24px;display:flex;flex-direction:column;gap:16px;flex:1;justify-content:space-between}
   .dist-rows{display:flex;flex-direction:column;gap:10px}
   .dist-row{display:grid;grid-template-columns:64px minmax(0,1fr) 48px;align-items:center;gap:10px}
   .dist-lbl{font-size:11px;font-weight:700;letter-spacing:.03em}
@@ -324,42 +329,42 @@
   .dist-val{font-family:var(--mono);font-size:12px;font-weight:700;text-align:right;color:var(--fg)}
 
   .trees-strip-box{
-    background:var(--bay);border:1px solid var(--hair);border-radius:8px;padding:10px 12px;
+    background:var(--bay);border:1px solid var(--hair);border-radius:8px;padding:12px 14px;
   }
-  .trees-strip-hdr{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;color:var(--sec);margin-bottom:6px}
-  .trees-strip-svg{display:block;width:100%;height:58px;cursor:pointer}
+  .trees-strip-hdr{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;color:var(--sec);margin-bottom:8px;gap:8px}
+  .trees-strip-svg{display:block;width:100%;height:62px;cursor:pointer}
 
   .forest-avg-box{
     background:var(--bay);border:1px solid var(--hair);
-    border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;
+    border-radius:8px;padding:16px 18px;display:flex;flex-direction:column;gap:4px;
   }
   .forest-avg-lbl{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--sec)}
   .forest-avg-val{font-family:var(--serif);font-size:32px;font-weight:500;line-height:1.05;color:var(--fg)}
-  .forest-avg-sub{font-size:11.5px;color:var(--sec);line-height:1.45}
+  .forest-avg-sub{font-size:11.5px;color:var(--sec);line-height:1.5}
 
   /* Bottom Row: Step 1 Input + Step 4 Final Prediction + Step 5 Model Performance */
   .bot-grid{
     display:grid;
-    grid-template-columns:minmax(250px,0.92fr) minmax(320px,1.28fr) minmax(270px,1fr);
+    grid-template-columns:minmax(250px,0.90fr) minmax(330px,1.30fr) minmax(270px,1fr);
     gap:20px;align-items:stretch;
   }
 
   /* Step 1 Input Snapshot */
-  .feat-table{padding:20px 24px 24px;display:flex;flex-direction:column;gap:0}
+  .feat-table{padding:24px;display:flex;flex-direction:column;gap:0}
   .snap-summary{
     display:grid;grid-template-columns:minmax(0,1.2fr) auto auto;gap:8px;align-items:baseline;
-    padding-bottom:10px;margin-bottom:6px;border-bottom:1px solid var(--hair);font-size:12px;
+    padding-bottom:12px;margin-bottom:6px;border-bottom:1px solid var(--hair);font-size:12px;
   }
   .snap-race{font-weight:600;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .snap-lap{font-family:var(--mono);font-size:11px;color:var(--sec)}
   .snap-pos{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--fg);padding-left:8px;border-left:2px solid var(--driver-team)}
   .feat-row{
     display:flex;justify-content:space-between;align-items:baseline;gap:10px;
-    padding:9px 0;border-bottom:1px solid var(--hair);
+    padding:10px 0;border-bottom:1px solid var(--hair);
   }
   .feat-row:last-child{border-bottom:0;padding-bottom:2px}
   .feat-name b{display:block;font-size:12.5px;font-weight:600;color:var(--fg)}
-  .feat-name span{display:block;font-size:11px;color:var(--sec);line-height:1.4}
+  .feat-name span{display:block;font-size:11px;color:var(--sec);line-height:1.45}
   .feat-val{text-align:right;flex:none}
   .feat-val b{display:block;font-family:var(--mono);font-size:13px;font-weight:700;color:var(--fg)}
   .feat-val span{display:block;font-family:var(--mono);font-size:10.5px;color:var(--sec)}
@@ -367,7 +372,7 @@
   /* Step 4 Final Prediction */
   #step4Card.panel{overflow:visible}
   .final-body{
-    padding:20px 24px 24px;display:grid;grid-template-columns:248px minmax(0,1fr);gap:18px;align-items:center;flex:1;
+    padding:24px;display:grid;grid-template-columns:248px minmax(0,1fr);gap:20px;align-items:center;flex:1;
     overflow:visible;
   }
   .pc-slot{
@@ -380,35 +385,42 @@
   }
   .portrait-frame img{width:100%;height:100%;object-fit:cover;display:block}
   .portrait-mono{font-family:var(--mono);font-size:22px;font-weight:700;color:var(--sec)}
-  .final-info{display:flex;flex-direction:column;gap:10px;min-width:0}
+  .final-info{display:flex;flex-direction:column;gap:12px;min-width:0}
   .final-kicker{font-family:var(--mono);font-size:11px;color:var(--sec)}
-  .final-badges{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .outcome-strip{
+    display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
+    padding:12px 14px;background:var(--bay);border:1px solid var(--hair);border-radius:8px;
+  }
+  .prob-readout{text-align:right}
+  .prob-big{font-family:var(--serif);font-size:24px;font-weight:500;color:var(--fg);line-height:1.05}
+  .prob-sub{font-size:11px;color:var(--sec);margin-top:2px}
   .class-pill{
     padding:3px 10px;border-radius:9999px;font-size:10.5px;font-weight:700;
     text-transform:uppercase;letter-spacing:.05em;
   }
   .class-pill.win{background:var(--green-bg);border:1px solid var(--green-border);color:var(--green)}
   .class-pill.notwin{background:var(--warn-bg);border:1px solid var(--hair);color:var(--warn)}
-  .prob-big{font-family:var(--mono);font-size:14px;font-weight:700;color:var(--fg)}
   .verdict-row{
     display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
     padding:10px 12px;border-radius:8px;background:var(--bay);border:1px solid var(--hair);
+    font-size:11.5px;color:var(--sec);
   }
+  .verdict-row strong{color:var(--fg)}
   .verdict-pill{
     padding:2px 10px;border-radius:9999px;font-size:10.5px;font-weight:700;
     text-transform:uppercase;letter-spacing:.05em;
   }
   .verdict-pill.hit{background:var(--green-bg);color:var(--green);border:1px solid var(--green-border)}
   .verdict-pill.miss{background:var(--red-bg);color:var(--red-bright);border:1px solid var(--red-border)}
-  .final-note{font-size:11.5px;color:var(--sec);line-height:1.55}
+  .final-note{font-size:12px;color:var(--sec);line-height:1.55}
 
   /* Step 5 Model Performance */
-  .perf-body{padding:20px 24px 24px;display:flex;flex-direction:column;gap:12px;flex:1}
+  .perf-body{padding:24px;display:flex;flex-direction:column;gap:12px;flex:1;justify-content:space-between}
   .perf-grid{
     display:grid;grid-template-columns:1fr 1fr;gap:8px;
   }
   .perf-item{
-    padding:10px 12px;border:1px solid var(--hair);border-radius:8px;background:var(--bay);
+    padding:11px 12px;border:1px solid var(--hair);border-radius:8px;background:var(--bay);
     display:flex;flex-direction:column;gap:4px;
   }
   .perf-top{display:flex;justify-content:space-between;align-items:baseline;gap:4px;padding-bottom:4px;border-bottom:1px solid var(--hair)}
@@ -418,10 +430,19 @@
   .perf-fill{height:100%;border-radius:2px;background:var(--fg)}
   .perf-desc{font-size:10.5px;color:var(--sec);line-height:1.4}
   .perf-scope{
-    padding:10px 12px;border-radius:8px;background:var(--bay);
-    border:1px solid var(--hair);font-size:11px;color:var(--sec);line-height:1.5;
+    display:flex;flex-direction:column;align-items:flex-start;gap:10px;
+    padding:12px 14px;border-radius:8px;background:var(--bay);
+    border:1px solid var(--hair);font-size:11.5px;color:var(--sec);line-height:1.5;
   }
   .perf-scope strong{color:var(--fg)}
+  .compare-link{
+    display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:6px;
+    background:var(--cta-bg);color:var(--cta-fg);
+    font-size:11.5px;font-weight:600;text-decoration:none;white-space:nowrap;
+    transition:background-color .18s ease,transform .12s ease;
+  }
+  .compare-link:hover{background:var(--cta-hover)}
+  .compare-link:active{transform:scale(0.98)}
 
   /* Key Takeaway Banner */
   .takeaway-bar{
@@ -612,7 +633,10 @@
         <div class="tree-viz-box">
           <div class="window-bar" aria-hidden="true">
             <span class="window-dots"><span></span><span></span><span></span></span>
-            <span class="window-title">forest-tree.svg</span>
+            <span style="display:inline-flex;align-items:center;gap:6px">
+              <span class="window-title">forest-tree.svg</span>
+              <kbd class="kbd-chip">1–300</kbd>
+            </span>
           </div>
           <div class="tree-viz-inner">
             <svg class="tree-svg" id="treeSvg" role="img" aria-label="Decision tree path diagram"></svg>
@@ -1243,7 +1267,7 @@ function renderStep2Tree(row) {
   };
 
   if (steps.length === 0) {
-    drawNode(W / 2, 74, 196, 34, 14, `Leaf: ${(trace.prob * 100).toFixed(1)}% win`, col.nodeFill, col.nodeStroke, col.nodeText);
+    drawNode(W / 2, 74, 196, 34, 8, `Leaf: ${(trace.prob * 100).toFixed(1)}% win`, col.nodeFill, col.nodeStroke, col.nodeText);
   } else {
     const yPositions = maxShow === 1 ? [18, 138] : maxShow === 2 ? [12, 84, 158] : [8, 64, 120, 178];
     let curX = W / 2;
@@ -1306,7 +1330,7 @@ function renderStep2Tree(row) {
       const sibProb = state.rfDemo.trees[state.treeIdx].p[sibNodeIdx];
       const sibIsLeaf = state.rfDemo.trees[state.treeIdx].f[sibNodeIdx] < 0;
       const sibLabel = sibIsLeaf ? `${sibProb > 0.5 ? 'WIN' : 'NOT WIN'} ${(sibProb * 100).toFixed(0)}%` : `Subtree ${(sibProb * 100).toFixed(0)}%`;
-      drawNode(sibX, nextY, sibW, 22, sibIsLeaf ? 11 : 4, sibLabel, col.sibFill, col.sibStroke, col.sibText, 8.5);
+      drawNode(sibX, nextY, sibW, 22, sibIsLeaf ? 8 : 4, sibLabel, col.sibFill, col.sibStroke, col.sibText, 8.5);
 
       curX = activeX;
     }
@@ -1314,10 +1338,10 @@ function renderStep2Tree(row) {
     const lastY = yPositions[maxShow];
     if (extraSplits > 0) {
       const leafTxt = `+${extraSplits} splits -> ${isWinLeaf ? 'WIN' : 'NOT WIN'} (${(trace.prob * 100).toFixed(1)}%)`;
-      drawNode(curX, lastY, 186, 28, 14, leafTxt, isWinLeaf ? col.winFill : col.notFill, isWinLeaf ? col.winStroke : col.notStroke, isWinLeaf ? col.winText : col.notText, 9);
+      drawNode(curX, lastY, 186, 28, 8, leafTxt, isWinLeaf ? col.winFill : col.notFill, isWinLeaf ? col.winStroke : col.notStroke, isWinLeaf ? col.winText : col.notText, 9);
     } else {
       const leafTxt = `${isWinLeaf ? 'WIN' : 'NOT WIN'} (${(trace.prob * 100).toFixed(1)}%)`;
-      drawNode(curX, lastY, 142, 28, 14, leafTxt, isWinLeaf ? col.winFill : col.notFill, isWinLeaf ? col.winStroke : col.notStroke, isWinLeaf ? col.winText : col.notText, 10);
+      drawNode(curX, lastY, 142, 28, 8, leafTxt, isWinLeaf ? col.winFill : col.notFill, isWinLeaf ? col.winStroke : col.notStroke, isWinLeaf ? col.winText : col.notText, 10);
     }
   }
 
@@ -1458,13 +1482,15 @@ function renderStep4Final(rMeta, row, selEval, lapShare, selRank, fieldCount, la
       <div class="pc-slot" id="rfProfileSlot"></div>
       <div class="final-info">
         <div class="final-kicker" id="rfFinalKicker"></div>
-        <div class="final-badges">
+        <div class="outcome-strip">
           <span class="class-pill" id="rfPredPill"></span>
-          <span class="prob-big" id="rfProbBig"></span>
-          <span id="rfLapShare" style="font-size:11px;color:var(--sec)"></span>
+          <div class="prob-readout">
+            <div class="prob-big" id="rfProbBig"></div>
+            <div class="prob-sub" id="rfLapShare"></div>
+          </div>
         </div>
         <div class="verdict-row">
-          <div id="rfActualWrap" style="font-size:11.5px;color:var(--tert)"></div>
+          <div id="rfActualWrap"></div>
           <span class="verdict-pill" id="rfVerdictPill"></span>
         </div>
         <div class="final-note" id="rfFinalNote"></div>
@@ -1476,9 +1502,9 @@ function renderStep4Final(rMeta, row, selEval, lapShare, selRank, fieldCount, la
   const predPill = $('rfPredPill');
   predPill.className = `class-pill ${predClass === 'WIN' ? 'win' : 'notwin'}`;
   predPill.textContent = `Predicted: ${predClass}`;
-  $('rfProbBig').textContent = `${(avgP * 100).toFixed(1)}% Forest Prob`;
-  $('rfLapShare').textContent = `${(lapShare * 100).toFixed(1)}% lap share (rank #${selRank} of ${fieldCount})`;
-  $('rfActualWrap').innerHTML = `Actual class: <strong style="color:var(--fg)">${actualClass}</strong>${actualWinDriver ? ` | Winner: <strong style="color:var(--fg)">${esc(actualWinDriver.meta.name)}</strong>` : ''}`;
+  $('rfProbBig').textContent = `${(avgP * 100).toFixed(1)}%`;
+  $('rfLapShare').textContent = `${(lapShare * 100).toFixed(1)}% lap share · rank #${selRank} of ${fieldCount}`;
+  $('rfActualWrap').innerHTML = `Actual class: <strong>${actualClass}</strong>${actualWinDriver ? ` · Winner: <strong>${esc(actualWinDriver.meta.name)}</strong>` : ''}`;
   const vPill = $('rfVerdictPill');
   vPill.className = `verdict-pill ${isCorrect ? 'hit' : 'miss'}`;
   vPill.textContent = isCorrect ? 'Correct' : 'Incorrect';
@@ -1542,7 +1568,13 @@ function renderModelPerformance() {
       `).join('')}
     </div>
     <div class="perf-scope">
-      <strong>Held-out evaluation (${esc(state.rfModel.test.years)}):</strong> Scored across ${state.rfModel.test.races} test races (${state.rfModel.test.groups.toLocaleString()} lap groups). At fixed <strong>Lap ${fixed.lap}</strong>, the forest picks <strong>${fixed.correct} / ${fixed.total} (${(fixed.accuracy * 100).toFixed(1)}%)</strong> winners without hindsight.
+      <div>
+        <strong>Held-out evaluation (${esc(state.rfModel.test.years)}):</strong> Scored across ${state.rfModel.test.races} test races (${state.rfModel.test.groups.toLocaleString()} lap groups). At fixed <strong>Lap ${fixed.lap}</strong>, the forest picks <strong>${fixed.correct} / ${fixed.total} (${(fixed.accuracy * 100).toFixed(1)}%)</strong> winners without hindsight.
+      </div>
+      <a class="compare-link" href="dtlab.html">
+        Compare in Decision Tree Lab
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </a>
     </div>
   `;
 }
